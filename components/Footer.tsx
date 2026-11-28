@@ -48,7 +48,7 @@ export function Footer() {
 
       {/* Copyright */}
       <p className="py-5 pl-1 text-white md:text-center">
-        © {new Date().getFullYear()} ELGWorks. All rights reserved.
+        © 2026 ELGWorks. All rights reserved.
       </p>
     </footer>
   );
