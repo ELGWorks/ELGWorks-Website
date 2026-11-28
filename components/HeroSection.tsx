@@ -1,19 +1,37 @@
-import PaperPlaneScene from './PaperPlaneScene';
-import styles from './HeroSection.module.css';
+import PaperPlaneScene from "./PaperPlaneScene";
 
-/**
- * Example hero: the 3D scene fills the whole section (grid runs under the text),
- * the plane sits in the right half on desktop and above the text on mobile.
- * Replace the copy with your own.
- */
 export default function HeroSection() {
   return (
-    <section className={styles.hero}>
-      <PaperPlaneScene color="#FF2828" background="#1E1E1E" gridColor="#474747" />
-      <div className={styles.copy}>
-        <h1 className={styles.title}>Your headline goes here.</h1>
-        <p className={styles.lead}>A short supporting line about what you do.</p>
-        <a className={styles.cta} href="#contact">Start a project</a>
+    <section
+      id="home"
+      className="relative isolate flex flex-col min-h-svh justify-center overflow-hidden bg-[#1E1E1E] text-[#EDEAE4] px-5 sm:px-5 md:px-5 lg:px-35 xl:px-70"
+    >
+      {/* WebGL background */}
+        <PaperPlaneScene
+          color="#FF2828"
+          background="#1E1E1E"
+          gridColor="#474747"
+          className="pointer-events-none z-0"
+        />
+
+      {/* Hero content */}
+      <div className="z-10 pt-70">
+        <div>
+          <h1 className="text-[25px] sm:text-[30px] md:text-[40px] font-bold leading-relaxed mb-3">
+            Bright ideas can be as simple as a paper plane.
+          </h1>
+
+          <p className="text-[#9a9894] leading-relaxed mb-5 sm:text-[16px] md:text-[18px]">
+            Creating simple, efficient and secure software solutions.
+          </p>
+
+          <a
+            href="#contact"
+            className="inline-block rounded-full bg-[#EDEAE4] px-5 py-3 text-[15px] text-[#1E1E1E] md:text-[20px]"
+          >
+            Start a project
+          </a>
+        </div>
       </div>
     </section>
   );
