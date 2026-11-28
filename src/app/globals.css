@@ -3,6 +3,12 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --nav-h: 72px;
+}
+
+html {
+  scroll-padding-top: var(--nav-h);
+  scroll-behavior: smooth;
 }
 
 @theme inline {

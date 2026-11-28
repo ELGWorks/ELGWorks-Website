@@ -1,0 +1,55 @@
+import Link from "next/link";
+
+export function Footer() {
+  return (
+    <footer className="flex w-full flex-col bg-[#111111] px-2 py-1">
+      {/* Social icons */}
+      <nav aria-label="Social media" className="flex gap-3 py-5 md:justify-center">
+        <a
+          href="https://www.facebook.com/profile.php?id=61596493576451"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Facebook"
+        >
+          <span className="block h-[35px] w-[35px] bg-white transition-colors duration-300 hover:bg-[#FF2828] [mask:url(/icons/facebook-logo.svg)_center/contain_no-repeat]" />
+        </a>
+        {/* <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+          <span className="block h-[35px] w-[35px] bg-white transition-colors duration-300 hover:bg-[#FF2828] [mask:url(/icons/twitter-logo.svg)_center/contain_no-repeat]" />
+        </a> */}
+        <a href="https://www.instagram.com/elgworks.ph/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <span className="block h-[35px] w-[35px] bg-white transition-colors duration-300 hover:bg-[#FF2828] [mask:url(/icons/instagram-logo.svg)_center/contain_no-repeat]" />
+        </a>
+        <a href="https://www.tiktok.com/@elg.works" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+          <span className="block h-[35px] w-[35px] bg-white transition-colors duration-300 hover:bg-[#FF2828] [mask:url(/icons/tiktok-logo.svg)_center/contain_no-repeat]" />
+        </a>
+        <a href="https://www.youtube.com/@ELGWorks-ph" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <span className="block h-[35px] w-[35px] bg-white transition-colors duration-300 hover:bg-[#FF2828] [mask:url(/icons/youtube-logo.svg)_center/contain_no-repeat]" />
+        </a>
+      </nav>
+
+      {/* Page links */}
+      <div className="flex flex-col gap-3 pl-1 md:flex-row md:justify-center">
+        <Link href="/" className="self-start text-white transition-colors duration-300 hover:text-[#FF2828]">
+          Home
+        </Link>
+        <Link href="#about" className="self-start text-white transition-colors duration-300 hover:text-[#FF2828]">
+          About
+        </Link>
+        <Link href="#services" className="self-start text-white transition-colors duration-300 hover:text-[#FF2828]">
+          Services
+        </Link>
+        <Link href="#works" className="self-start text-white transition-colors duration-300 hover:text-[#FF2828]">
+          Works
+        </Link>
+        <Link href="#contact" className="self-start text-white transition-colors duration-300 hover:text-[#FF2828]">
+          Contact
+        </Link>
+      </div>
+
+      {/* Copyright */}
+      <p className="py-5 pl-1 text-white md:text-center">
+        © {new Date().getFullYear()} ELGWorks. All rights reserved.
+      </p>
+    </footer>
+  );
+}

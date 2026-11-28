@@ -1,6 +1,10 @@
 import { NavigationBar } from '../../components/NavigationBar';
+import { Footer } from '../../components/Footer';
 import HeroSection from '../../components/HeroSection';
-import Section from '../../components/section';
+import ServicesSection from '../../components/ServicesSection';
+import WorksSection from '../../components/WorksSection';
+import AboutSection from '../../components/AboutSection';
+import ContactSection from '../../components/ContactSection';
 
 export default function Home() {
   return (
@@ -8,8 +12,12 @@ export default function Home() {
       <NavigationBar />
       <main>
         <HeroSection />
-        <Section />
+        <AboutSection />
+        <ServicesSection />
+        <WorksSection />
+        <ContactSection />
       </main>
+      <Footer />
     </div>
   );
 }
