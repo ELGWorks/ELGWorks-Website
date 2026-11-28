@@ -15,7 +15,7 @@ export default function HeroSection() {
         />
 
       {/* Hero content */}
-      <div className="z-10 pt-70">
+      <div className="z-10 pt-70 lg:pt-0 lg:w-[500px] xl:w-[600px]">
         <div>
           <h1 className="text-[25px] sm:text-[30px] md:text-[40px] font-bold leading-relaxed mb-3">
             Bright ideas can be as simple as a paper plane.
