@@ -6,6 +6,7 @@ import { createPlaneScene, type PlaneSceneOptions } from '../public/planeScene';
 export interface PaperPlaneSceneProps extends PlaneSceneOptions {
   className?: string;
   style?: CSSProperties;
+  exitMinWidth?: number;
 }
 
 /**

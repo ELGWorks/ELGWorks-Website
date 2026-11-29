@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { createFlightPath } from './flightPath';
+import { createFlightPath } from './flightEngine';
 import { PLANE_D, PLANE_VIEWBOX } from './planeShape';
 
 /**
