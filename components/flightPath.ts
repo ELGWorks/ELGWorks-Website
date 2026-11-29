@@ -102,50 +102,56 @@ export function createFlightPath(
     const pts: Pt[] = [
       { x: W * 0.75, y: hero.top + 0.85 * (hero.bottom - hero.top) },
     ];
-    
-sections.slice(1, -1).forEach((s, i) => {
-  const r = local(s.getBoundingClientRect());
-  const middles = sections.length - 2;
-
-  // Special flight pattern for the Works section.
-  if (s.id === "works") {
-    const height = r.bottom - r.top;
-
-    pts.push(
-  { x: W * 0.045, y: r.top + height * 0.2 },
-  { x: W * 0.955, y: r.top + height * 0.4 },
-  { x: W * 0.955, y: r.top + height * 0.8 },
-);
-
-    return;
-  }
-
-  // Normal alternating path for all other sections.
-  pts.push({
-    x: (middles - 1 - i) % 2 === 0 ? W * 0.045 : W * 0.955,
-    y: (r.top + r.bottom) / 2,
-  });
-});
 
     // Approach: drop down the section's left margin, then turn right into the icon.
     const form = dock.closest("form");
     const fr = form ? form.getBoundingClientRect() : dr;
     const formTop = fr.top - cr.top;
+    const entry = {
+      x: W * 0.045,
+      y: contact.top + (formTop - contact.top) * 0.15,
+    };
+
+    // Evenly spaced turns from the hero down to Contact. Fewer turns = wider turns.
+    const TURNS = 4; // keep it even, so the last turn is on the right
+    const step = (entry.y - pts[0].y) / (TURNS + 1);
+    for (let k = 1; k <= TURNS; k++) {
+      pts.push({ x: k % 2 ? W * 0.045 : W * 0.955, y: pts[0].y + step * k });
+    }
+    pts.push(entry);
+
     const gap = { x: W * 0.045, y: formTop + (dockPt.y - formTop) * 0.35 };
     if (gap.y > pts[pts.length - 1].y) pts.push(gap);
     pts.push(dockPt);
     // Smooth S-curves with vertical tangents: always moving downward, never doubling back.
     // The last curve arrives horizontally from the left, nose first into the icon.
+    const TENSION = 1; // roundness: 0.5 = tighter, 1.5 = looser
+    const tan = pts.map((p, i) => {
+      const prev = pts[i - 1] ?? p,
+        next = pts[i + 1] ?? p;
+      const tx = ((next.x - prev.x) * TENSION) / 6;
+      const ty = ((next.y - prev.y) * TENSION) / 6;
+      // at a margin: turn vertically instead of flying off-screen
+      if (Math.abs(p.x - W / 2) + Math.abs(tx) > W * 0.455)
+        return { x: 0, y: 1e9 };
+      return { x: tx, y: ty };
+    });
+    const lastA = pts[pts.length - 2],
+      lastB = pts[pts.length - 1];
+    tan[pts.length - 1] = { x: (lastB.x - lastA.x) * 0.9, y: 0 }; // arrive level, nose first
+
     let d = `M ${pts[0].x} ${pts[0].y}`;
     for (let i = 1; i < pts.length; i++) {
       const a = pts[i - 1],
         b = pts[i],
-        h = (b.y - a.y) * 0.65;
-      const c2 =
-        i === pts.length - 1
-          ? `${a.x + (b.x - a.x) * 0.1} ${b.y}`
-          : `${b.x} ${b.y - h}`;
-      d += ` C ${a.x} ${a.y + h}, ${c2}, ${b.x} ${b.y}`;
+        half = b.y - a.y;
+      const fit = (t: { x: number; y: number }) =>
+        t.y > half ? half / t.y : 1;
+      const ta = i === 1 ? { x: 0, y: half } : tan[i - 1],
+        tb = tan[i];
+      const ka = i === 1 ? 1 : fit(ta),
+        kb = fit(tb);
+      d += ` C ${a.x + ta.x * ka} ${a.y + ta.y * ka}, ${b.x - tb.x * kb} ${b.y - tb.y * kb}, ${b.x} ${b.y}`;
     }
     svg.setAttribute("viewBox", `0 0 ${W} ${cr.height}`);
     trail.setAttribute("d", d);
@@ -189,11 +195,10 @@ sections.slice(1, -1).forEach((s, i) => {
     setDock(false);
 
     // Follow the path by height, so the plane keeps pace with the scroll and stays on screen.
-    const easedU = u > 0.85
-  ? 0.85 + 0.15 * (1 - Math.pow(1 - (u - 0.85) / 0.15, 2))
-  : u;
+    const easedU =
+      u > 0.85 ? 0.85 + 0.15 * (1 - Math.pow(1 - (u - 0.85) / 0.15, 2)) : u;
 
-const ty = startY + (endY - startY) * easedU;
+    const ty = startY + (endY - startY) * easedU;
     let lo = 0,
       hi = table.length - 1;
     while (hi - lo > 1) {
