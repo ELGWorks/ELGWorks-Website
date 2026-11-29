@@ -177,52 +177,56 @@ export function createFlightPath(
     endY = dockPt.y;
   }
 
-  function update() {
-    raf = 0;
-    if (!table.length) return;
-    const u = (window.scrollY - startScroll) / (endScroll - startScroll);
+  
+function update() {
+  raf = 0;
+  if (!table.length) return;
 
-    if (u <= 0) {
-      plane.style.opacity = "0";
-      setDock(false);
-      return;
-    }
-    if (u >= 1) {
-      plane.style.opacity = "0";
-      setDock(true);
-      return;
-    }
+  const u = (window.scrollY - startScroll) / (endScroll - startScroll);
+
+  if (u <= 0) {
+    plane.style.opacity = "0";
     setDock(false);
-
-    // Follow the path by height, so the plane keeps pace with the scroll and stays on screen.
-    const easedU =
-      u > 0.85 ? 0.85 + 0.15 * (1 - Math.pow(1 - (u - 0.85) / 0.15, 2)) : u;
-
-    const ty = startY + (endY - startY) * easedU;
-    let lo = 0,
-      hi = table.length - 1;
-    while (hi - lo > 1) {
-      const m = (lo + hi) >> 1;
-      if (table[m].y < ty) lo = m;
-      else hi = m;
-    }
-    const A = table[lo],
-      B = table[hi];
-    const t = B.y === A.y ? 0 : (ty - A.y) / (B.y - A.y);
-    const x = A.x + (B.x - A.x) * t;
-
-    const P = table[Math.max(0, lo - 3)],
-      Q = table[Math.min(table.length - 1, hi + 3)];
-    let heading = (Math.atan2(Q.y - P.y, Q.x - P.x) * 180) / Math.PI;
-
-    // Final stretch: turn to the logo's angle and shrink to the icon's size.
-    const k = smoothstep(0.85, 1, u);
-    heading = mixAngle(heading, PLANE_NOSE_ANGLE, k * 0.01);
-    const scale = 1 + (dockScale - 1) * k;
-
-    plane.style.opacity = "1";
-    plane.style.transform = `translate(${x}px, ${ty}px) rotate(${heading - PLANE_NOSE_ANGLE}deg) scale(${scale})`;
+    return;
   }
+
+  if (u >= 1) {
+    plane.style.opacity = "0";
+    setDock(true);
+    return;
+  }
+
+  setDock(false);
+
+  // Uniform progression along the entire flight path.
+  const progress = u * (table.length - 1);
+
+  const lo = Math.floor(progress);
+  const hi = Math.min(table.length - 1, lo + 1);
+  const t = progress - lo;
+
+  const A = table[lo];
+  const B = table[hi];
+
+  const x = A.x + (B.x - A.x) * t;
+  const ty = A.y + (B.y - A.y) * t;
+
+  // Calculate orientation from nearby points.
+  const P = table[Math.max(0, lo - 3)];
+  const Q = table[Math.min(table.length - 1, hi + 3)];
+
+  const heading =
+    (Math.atan2(Q.y - P.y, Q.x - P.x) * 180) / Math.PI;
+
+  // Gradually shrink into the contact button.
+  const k = smoothstep(0.85, 1, u);
+  const scale = 1 + (dockScale - 1) * k;
+
+  plane.style.opacity = "1";
+  plane.style.transform =
+    `translate(${x}px, ${ty}px) rotate(${heading - PLANE_NOSE_ANGLE}deg) scale(${scale})`;
+}
+
 
   const schedule = () => {
     if (!raf) raf = requestAnimationFrame(update);

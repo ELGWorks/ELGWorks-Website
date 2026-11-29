@@ -396,13 +396,15 @@ export function createPlaneScene(canvas: HTMLCanvasElement, options: PlaneSceneO
       e = v * v * (3 - 2 * v);
     }
 
-    let yaw = t * 0.25 * o.speed + 0.6 + mx * 0.35;
+    let yaw = t * 0.12 * o.speed + 0.6;
+    
+    
     if (e > 0) {
       if (exitYaw === null) exitYaw = Math.round(yaw / (Math.PI * 2)) * Math.PI * 2 + 0.7; // nose toward the viewer, slightly turned so the wings stay visible
       yaw += (exitYaw - yaw) * e;
     } else exitYaw = null;
-    const pitch = (-0.16 + my * 0.18 + Math.sin(t * 0.7) * 0.04) * (1 - e) + 0.75 * e; // positive = nose down, top surface toward the viewer
-    const roll = Math.sin(t * 0.55) * 0.12 * (1 - e);
+    const pitch = -0.16 + Math.sin(t * 0.7) * 0.04; // positive = nose down, top surface toward the viewer
+    const roll = 0;
     const sc = 1 - 0.83 * e; // ends at the flat plane's size
     const scaleM = m4();
     scaleM[0] = scaleM[5] = scaleM[10] = sc;
