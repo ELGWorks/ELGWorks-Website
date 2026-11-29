@@ -22,6 +22,12 @@ export interface PlaneSceneOptions {
   speed?: number;
   /** Max device-pixel-ratio to render at (performance cap). */
   maxDpr?: number;
+  /**
+   * Set this to make the plane dive out of the bottom of the hero as the page scrolls
+   * (35%–60% of the hero), handing over to the flight path at 60%. Only at or above this
+   * viewport width; omit it to keep the plane in place.
+   */
+  exitMinWidth?: number;
 }
 
 export interface PlaneSceneHandle {
@@ -336,6 +342,7 @@ export function createPlaneScene(canvas: HTMLCanvasElement, options: PlaneSceneO
   let w = 0, h = 0, dpr = 1;
   let raf = 0, last = 0, t = 0, running = false, visible = true;
   let mx = 0, my = 0, tx = 0, ty = 0;
+  let exitYaw: number | null = null;
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, o.maxDpr);
@@ -380,11 +387,31 @@ export function createPlaneScene(canvas: HTMLCanvasElement, options: PlaneSceneO
     proj[9] = -sy;
     const vp = mul(proj, view);
 
-    const yaw = t * 0.25 * o.speed + 0.6 + mx * 0.35;
-    const model = mul(
-      translate(0, planeY, 0),
-      mul(rot(1, yaw), mul(rot(0, -0.16 + my * 0.18 + Math.sin(t * 0.7) * 0.04), rot(2, Math.sin(t * 0.55) * 0.12))),
-    );
+    // Exit dive: between 35% and 60% of the hero scrolled, the plane turns its nose
+    // down, shrinks and slides out of the bottom where the flight path takes over.
+    let e = 0;
+    if (o.exitMinWidth !== undefined && cssW >= o.exitMinWidth && !reduced) {
+      const r = canvas.getBoundingClientRect();
+      const v = Math.min(1, Math.max(0, (-r.top / r.height - 0.35) / 0.25));
+      e = v * v * (3 - 2 * v);
+    }
+
+    let yaw = t * 0.25 * o.speed + 0.6 + mx * 0.35;
+    if (e > 0) {
+      if (exitYaw === null) exitYaw = Math.round(yaw / (Math.PI * 2)) * Math.PI * 2 + 0.7; // nose toward the viewer, slightly turned so the wings stay visible
+      yaw += (exitYaw - yaw) * e;
+    } else exitYaw = null;
+    const pitch = (-0.16 + my * 0.18 + Math.sin(t * 0.7) * 0.04) * (1 - e) + 0.75 * e; // positive = nose down, top surface toward the viewer
+    const roll = Math.sin(t * 0.55) * 0.12 * (1 - e);
+    const sc = 1 - 0.83 * e; // ends at the flat plane's size
+    const scaleM = m4();
+    scaleM[0] = scaleM[5] = scaleM[10] = sc;
+    const model = mul(translate(0, planeY, 0), mul(rot(1, yaw), mul(rot(0, pitch), mul(rot(2, roll), scaleM))));
+
+    // The plane (and its glow) slide down the screen on their own projection.
+    const projP = new Float32Array(proj);
+    projP[9] = -(sy - 0.66 * e); // ends 85% down the hero, where the flight path starts
+    const vpP = mul(projP, view);
 
     gl!.viewport(0, 0, w, h);
     gl!.clearColor(BG[0], BG[1], BG[2], 1);
@@ -404,17 +431,21 @@ export function createPlaneScene(canvas: HTMLCanvasElement, options: PlaneSceneO
     gl!.uniform2f(fu.uGlowPos, 0, 0);
     gl!.uniform1f(fu.uCell, 1.25);
     gl!.uniform1f(fu.uGlowR, 2.0);
-    gl!.uniform1f(fu.uGlowAmt, 0.85 - bob * 1.2);
+    gl!.uniform1f(fu.uGlowAmt, (0.85 - bob * 1.2) * (1 - e));
     gl!.uniform1f(fu.uFogN, d * 0.55);
     gl!.uniform1f(fu.uFogF, d * 2.6);
     gl!.uniform1f(fu.uDpr, dpr);
     attrib(floorP!.a('aP'), floorBuf, 3);
     gl!.drawArrays(gl!.TRIANGLE_STRIP, 0, 4);
 
+    if (e >= 1) return; // plane has left the hero
+    // The plane always draws over the floor (during the dive it slides over nearer floor).
+    gl!.clear(gl!.DEPTH_BUFFER_BIT);
+
     // plane faces
     gl!.useProgram(planeP!.p);
     const pu = planeP!.u;
-    gl!.uniformMatrix4fv(pu.uVP, false, vp);
+    gl!.uniformMatrix4fv(pu.uVP, false, vpP);
     gl!.uniformMatrix4fv(pu.uM, false, model);
     gl!.uniform3fv(pu.uRed, RED);
     gl!.uniform3fv(pu.uCam, eye);
@@ -429,7 +460,7 @@ export function createPlaneScene(canvas: HTMLCanvasElement, options: PlaneSceneO
 
     // crisp fold lines
     gl!.useProgram(lineP!.p);
-    gl!.uniformMatrix4fv(lineP!.u.uVP, false, vp);
+    gl!.uniformMatrix4fv(lineP!.u.uVP, false, vpP);
     gl!.uniformMatrix4fv(lineP!.u.uM, false, model);
     gl!.uniform3fv(lineP!.u.uC, EDGE);
     attrib(lineP!.a('aP'), lineBuf, 3);
@@ -442,13 +473,13 @@ export function createPlaneScene(canvas: HTMLCanvasElement, options: PlaneSceneO
     gl!.enable(gl!.BLEND);
     gl!.blendFunc(gl!.ONE, gl!.ONE);
     gl!.uniformMatrix4fv(hu.uV, false, view);
-    gl!.uniformMatrix4fv(hu.uP, false, proj);
+    gl!.uniformMatrix4fv(hu.uP, false, projP);
     gl!.uniform3f(hu.uCenter, 0, planeY, 0);
     gl!.uniform3fv(hu.uRed, RED);
     attrib(haloP!.a('aQ'), haloBuf, 2);
     const pulse = 1 + Math.sin(t * 1.3) * 0.06;
-    gl!.uniform1f(hu.uSize, 4.8);
-    gl!.uniform1f(hu.uAmt, 0.2 * pulse);
+    gl!.uniform1f(hu.uSize, 4.8 * (1 - 0.75 * e));
+    gl!.uniform1f(hu.uAmt, 0.2 * pulse * (1 - 0.5 * e));
     gl!.drawArrays(gl!.TRIANGLE_STRIP, 0, 4);
   }
 

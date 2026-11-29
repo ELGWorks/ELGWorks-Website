@@ -4,24 +4,25 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative isolate flex flex-col min-h-svh justify-center overflow-hidden bg-[#1E1E1E] text-[#EDEAE4] px-5 sm:px-5 md:px-5 lg:px-35 xl:px-70"
+      className="relative isolate flex flex-col min-h-svh justify-center overflow-hidden bg-[#1E1E1E] text-[#EDEAE4] px-5 sm:px-5 md:px-5 lg:px-35 xl:px-70 z-[3]"
     >
       {/* WebGL background */}
       <PaperPlaneScene
         color="#FF2828"
         background="#111111"
         gridColor="#474747"
+        exitMinWidth={1024}
         className="pointer-events-none z-0"
       />
 
       {/* Fade into the next section */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-40 bg-gradient-to-b from-transparent to-[#1E1E1E]" />
-
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-40 bg-gradient-to-b from-transparent to-[#111111]" />
       {/* Hero content */}
       <div className="z-10 pt-70 lg:pt-0 lg:w-[500px] xl:w-[600px]">
         <div>
           <h1 className="text-[25px] sm:text-[30px] md:text-[40px] font-bold leading-relaxed mb-3">
-            Bright ideas can be as simple as a <span className="text-[#FF2828]">paper plane</span>.
+            Bright ideas can be as simple as a{" "}
+            <span className="text-[#FF2828]">paper plane</span>.
           </h1>
 
           <p className="text-[#9a9894] leading-relaxed mb-5 sm:text-[16px] md:text-[18px]">

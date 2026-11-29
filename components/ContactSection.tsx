@@ -1,9 +1,12 @@
 "use client";
 
+import { PlaneIcon } from "../components/PlaneIcon";
 import { useState, type FormEvent } from "react";
 
 export default function ContactSection() {
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
+    "idle",
+  );
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -61,7 +64,9 @@ export default function ContactSection() {
           {/* Right: form */}
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div className="flex flex-col gap-2">
-              <label htmlFor="name" className="text-sm text-[#EDEAE4]">Name</label>
+              <label htmlFor="name" className="text-sm text-[#EDEAE4]">
+                Name
+              </label>
               <input
                 id="name"
                 name="name"
@@ -72,7 +77,9 @@ export default function ContactSection() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <label htmlFor="email" className="text-sm text-[#EDEAE4]">Email</label>
+              <label htmlFor="email" className="text-sm text-[#EDEAE4]">
+                Email
+              </label>
               <input
                 id="email"
                 name="email"
@@ -83,7 +90,9 @@ export default function ContactSection() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <label htmlFor="message" className="text-sm text-[#EDEAE4]">Message</label>
+              <label htmlFor="message" className="text-sm text-[#EDEAE4]">
+                Message
+              </label>
               <textarea
                 id="message"
                 name="message"
@@ -96,13 +105,22 @@ export default function ContactSection() {
             <button
               type="submit"
               disabled={status === "sending"}
-              className="self-start rounded-full bg-[#EDEAE4] px-6 py-3 text-[#1E1E1E] transition-opacity hover:opacity-80 disabled:opacity-50"
+              className="inline-flex items-center gap-2 self-start rounded-full bg-[#EDEAE4] px-6 py-3 text-[#1E1E1E] transition-opacity hover:opacity-80 disabled:opacity-50"
             >
+              <PlaneIcon data-plane-dock className="h-6 w-6 text-[#FF2828]" />
               {status === "sending" ? "Sending..." : "Send message"}
             </button>
 
-            {status === "sent" && <p className="text-sm text-[#EDEAE4]">Thanks! Your message was sent.</p>}
-            {status === "error" && <p className="text-sm text-[#FF2828]">Something went wrong. Please try again.</p>}
+            {status === "sent" && (
+              <p className="text-sm text-[#EDEAE4]">
+                Thanks! Your message was sent.
+              </p>
+            )}
+            {status === "error" && (
+              <p className="text-sm text-[#FF2828]">
+                Something went wrong. Please try again.
+              </p>
+            )}
           </form>
         </div>
       </div>

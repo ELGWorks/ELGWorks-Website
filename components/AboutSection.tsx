@@ -2,50 +2,38 @@ export default function AboutSection() {
   return (
     <section
       id="about"
-      className="relative isolate flex min-h-[calc(100svh-var(--nav-h))] flex-col bg-[#1E1E1E] px-5 py-16 lg:px-35 xl:px-70"
+      className="relative isolate flex min-h-[calc(100svh-var(--nav-h))] flex-col bg-[#111111] px-5 py-16 lg:px-35 xl:px-70"
     >
-      {/* Fade into the next section */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-40 bg-gradient-to-b from-transparent to-[#111111]" />
+      {/* Background: soft red glow behind the text */}
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_65%_55%_at_50%_50%,rgba(255,40,40,0.10)_0%,rgba(255,40,40,0.04)_45%,transparent_100%)]" />
 
       <div className="text-center">
         <h2 className="text-[25px] font-bold leading-relaxed sm:text-[30px] md:text-[40px]">
           About
         </h2>
         <p className="mx-auto mt-2 max-w-xl text-[#9a9894] md:text-lg">
-          Who we are and how we work.
+          The person behind the works.
         </p>
       </div>
 
       {/* Fills the leftover height and centres the content in it */}
       <div className="z-10 flex flex-1 items-center py-12">
-        <div className="grid w-full gap-12 md:grid-cols-2 md:gap-20">
-          {/* Left: who we are */}
-          <div>
-            <p className="mb-4 leading-relaxed text-[#9a9894] md:text-lg">
-              ELGWorks is a small team that designs, builds and looks after software
-              for businesses that would rather spend their time running the business.
-            </p>
-            <p className="leading-relaxed text-[#9a9894] md:text-lg">
-              You talk directly to the people writing your code. No account managers,
-              no hand-offs to a team you've never met.
-            </p>
-          </div>
-
-          {/* Right: what we stand for */}
-          <ul className="divide-y divide-white/10 border-y border-white/10">
-            <li className="py-5">
-              <h3 className="font-bold text-[#EDEAE4]">Simple</h3>
-              <p className="text-[#9a9894]">Only what you need, nothing that gets in the way.</p>
-            </li>
-            <li className="py-5">
-              <h3 className="font-bold text-[#EDEAE4]">Efficient</h3>
-              <p className="text-[#9a9894]">Fast to use, fast to load, quick to launch.</p>
-            </li>
-            <li className="py-5">
-              <h3 className="font-bold text-[#EDEAE4]">Secure</h3>
-              <p className="text-[#9a9894]">Built with care for your data and your customers.</p>
-            </li>
-          </ul>
+        <div className="flex w-full gap-12 justify-center items-center">
+          <p className="mb-4 leading-loose text-[#9a9894] md:text-lg">
+            ELGWorks was founded in late 2025 to build software solutions.
+            <br />
+            It's a one-person studio, so you work directly with the person
+            writing your code.
+            <br />
+            Want to know more about me? Visit my personal website{" "}
+            <a
+              href="https://www.emmanuelgonzales.dev/"
+              className="leading-relaxed text-white md:text-lg hover:underline"
+              target="_blank"
+            >
+              here.
+            </a>
+          </p>
         </div>
       </div>
     </section>
