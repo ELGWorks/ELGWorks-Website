@@ -9,7 +9,7 @@ export default function WorksSection() {
       {/* Faint grid, fading out at the edges */}
       <div className="pointer-events-none absolute inset-0 z-0 blur-[1px] bg-[linear-gradient(to_right,#474747_1px,transparent_1px),linear-gradient(to_bottom,#474747_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
 
-      <div className="relative z-10 text-center">
+      <div className="relative z-10 text-center animate-[jumpIn_0.7s_ease-out_both]">
         <h2 className="text-[25px] font-bold leading-relaxed sm:text-[30px] md:text-[40px]">
           Works
         </h2>
@@ -18,7 +18,7 @@ export default function WorksSection() {
         </p>
       </div>
 
-      <div className="relative z-10 flex flex-1 items-center py-12">
+      <div className="relative z-10 flex flex-1 items-center py-12 animate-[jumpIn_0.7s_ease-out_both]">
         <div className="grid w-full gap-5 md:grid-cols-3 lg:gap-10">
           {/* Card 1: Custom Websites */}
           <div className="group flex flex-col gap-4 rounded-xl border border-white/5 bg-[#111111] p-6 text-white transition duration-300 hover:-translate-y-1 hover:border-[#FF2828]/50 hover:shadow-[0_0_40px_-12px_#FF2828]">

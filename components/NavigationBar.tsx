@@ -9,7 +9,7 @@ export function NavigationBar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="fixed inset-x-0 top-0 z-10 flex h-[var(--nav-h)] items-center justify-between backdrop-blur-xl px-5 lg:px-35 xl:px-70">
+    <nav className="fixed inset-x-0 top-0 z-10 flex h-[var(--nav-h)] items-center justify-between backdrop-blur-xl px-5 lg:px-35 xl:px-70 animate-[jumpIn_0.7s_ease-out_both]">
       {/* Left side, Logo link to home */}
       <div>
         <Link href="/" className="flex items-center gap-1 py-2">
@@ -20,7 +20,7 @@ export function NavigationBar() {
             height={55}
             priority
           />
-          <b>ELGWorks</b>
+          <b className="text-white">ELGWorks</b>
         </Link>
       </div>
 

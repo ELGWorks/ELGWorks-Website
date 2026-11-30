@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export function Footer() {
   return (
-    <footer className="flex w-full flex-col bg-[#111111] px-2 py-1">
+    <footer className="flex w-full flex-col bg-[#111111] px-2 py-1 animate-[jumpIn_0.7s_ease-out_both]">
       {/* Social icons */}
       <nav aria-label="Social media" className="flex gap-3 py-5 md:justify-center">
         <a

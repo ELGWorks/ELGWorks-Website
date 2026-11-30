@@ -9,7 +9,7 @@ export default function ServicesSection() {
       {/* Fade into the next section */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[0] h-40 bg-gradient-to-b from-transparent to-[#111111]" />
 
-      <div className="relative z-10 text-center">
+      <div className="relative z-10 text-center animate-[jumpIn_0.7s_ease-out_both]">
         <h2 className="text-[25px] font-bold leading-relaxed sm:text-[30px] md:text-[40px]">
           Services
         </h2>
@@ -18,7 +18,7 @@ export default function ServicesSection() {
         </p>
       </div>
 
-      <div className="relative z-10 flex flex-1 items-center py-12">
+      <div className="relative z-10 flex flex-1 items-center py-12 animate-[jumpIn_0.7s_ease-out_both]">
         <div className="grid w-full gap-5 md:grid-cols-3 lg:gap-10">
           {/* Card 1: Custom Websites */}
           <div className="group flex flex-col gap-4 rounded-xl border border-white/5 bg-[#111111] p-6 text-white transition duration-300 hover:-translate-y-1 hover:border-[#FF2828]/50 hover:shadow-[0_0_40px_-12px_#FF2828]">
@@ -119,7 +119,7 @@ export default function ServicesSection() {
         </div>
       </div>
 
-      <p className="text-center text-[#9a9894] relative z-10">
+      <p className="text-center text-[#9a9894] relative z-10 animate-[jumpIn_0.7s_ease-out_both]">
         Not sure what you need?{" "}
         <a
           href="#contact"

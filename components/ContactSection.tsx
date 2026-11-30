@@ -31,7 +31,7 @@ export default function ContactSection() {
       id="contact"
       className="flex min-h-[calc(100svh-var(--nav-h))] flex-col bg-[#111111] px-5 py-16 lg:px-35 xl:px-70"
     >
-      <div className="relative z-10 text-center">
+      <div className="relative z-10 text-center animate-[jumpIn_0.7s_ease-out_both]">
         <h2 className="text-[25px] font-bold leading-relaxed sm:text-[30px] md:text-[40px]">
           Contact
         </h2>
@@ -40,7 +40,7 @@ export default function ContactSection() {
         </p>
       </div>
 
-      <div className="relative z-10 flex flex-1 items-center py-12">
+      <div className="relative z-10 flex flex-1 items-center py-12 animate-[jumpIn_0.7s_ease-out_both]">
         <div className="grid w-full gap-12 md:grid-cols-2 md:gap-20">
           {/* Left: contact details */}
           <div className="flex flex-col gap-6">
