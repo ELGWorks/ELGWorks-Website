@@ -9,7 +9,7 @@ export function NavigationBar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="fixed inset-x-0 top-0 z-10 flex h-[var(--nav-h)] items-center justify-between backdrop-blur-xl px-5 lg:px-35 xl:px-70 animate-[jumpIn_0.7s_ease-out_both]">
+    <nav className="fixed inset-x-0 top-0 z-20 flex h-[var(--nav-h)] items-center justify-between backdrop-blur-xl px-5 lg:px-35 xl:px-70 animate-[jumpIn_0.7s_ease-out_both]">
       {/* Left side, Logo link to home */}
       <div>
         <Link href="/" className="flex items-center gap-1 py-2">
@@ -27,7 +27,7 @@ export function NavigationBar() {
       {/* Desktop navigation */}
       <div className="hidden gap-5 md:flex">
         <Link
-          href="/#home"
+          href="/"
           className="text-white transition-colors duration-300 hover:text-[#FF2828]"
         >
           Home
