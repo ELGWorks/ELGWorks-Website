@@ -20,9 +20,7 @@ export default function AboutSection() {
       <div className="z-10 flex flex-1 items-center py-12 animate-[jumpIn_0.7s_ease-out_both]">
         <div className="flex w-full gap-12 justify-center items-center">
           <p className="mb-4 leading-loose text-[#9a9894] md:text-lg">
-            ELGWorks was founded in late 2025 to build software solutions.
-            <br />
-            It's a one-person studio, so you work directly with the person
+            ELGWorks was founded in late 2025 to build software solutions. It's a one-person studio, so you work directly with the person
             writing your code.
             <br />
             Want to know more about me? Visit my personal website{" "}
