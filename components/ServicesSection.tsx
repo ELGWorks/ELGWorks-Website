@@ -30,23 +30,9 @@ export default function ServicesSection() {
             <div className="flex justify-center">
               <h3 className="text-lg font-bold">Custom Websites</h3>
             </div>
-            <p className="text-[#9a9894]">
-              Websites built around how your business actually works.
+            <p className="text-[#9a9894] flex justify-center">
+              Websites built around how your business works.
             </p>
-            <ul className="mt-auto space-y-2 border-t border-white/5 pt-4 text-sm">
-              <li className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FF2828]" />
-                Designed for your brand
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FF2828]" />
-                Fast and mobile-friendly
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FF2828]" />
-                Easy to update
-              </li>
-            </ul>
           </div>
 
           {/* Card 2: Point of Sale Systems */}
@@ -64,23 +50,9 @@ export default function ServicesSection() {
             <div className="flex justify-center">
               <h3 className="text-lg font-bold">Point of Sale Systems</h3>
             </div>
-            <p className="text-[#9a9894]">
+            <p className="text-[#9a9894] flex justify-center">
               Ready-made POS for small food businesses.
             </p>
-            <ul className="mt-auto space-y-2 border-t border-white/5 pt-4 text-sm">
-              <li className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FF2828]" />
-                Online orders
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FF2828]" />
-                Sales reports
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FF2828]" />
-                Quick setup
-              </li>
-            </ul>
           </div>
 
           {/* Card 3: Digital Invitations */}
@@ -98,23 +70,9 @@ export default function ServicesSection() {
             <div className="flex justify-center">
               <h3 className="text-lg font-bold">Digital Invitations</h3>
             </div>
-            <p className="text-[#9a9894]">
+            <p className="text-[#9a9894] flex justify-center">
               Pre-built invitations for weddings and birthdays.
             </p>
-            <ul className="mt-auto space-y-2 border-t border-white/5 pt-4 text-sm">
-              <li className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FF2828]" />
-                Shareable link
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FF2828]" />
-                RSVP tracking
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FF2828]" />
-                Your own photos and details
-              </li>
-            </ul>
           </div>
         </div>
       </div>

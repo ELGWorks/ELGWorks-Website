@@ -14,97 +14,90 @@ export default function WorksSection() {
           Works
         </h2>
         <p className="mx-auto mt-2 max-w-xl text-[#9a9894] md:text-lg">
-          My products, ready to ship.
+          Here are some of my products.
         </p>
       </div>
 
       <div className="relative z-10 flex flex-1 items-center py-12 animate-[jumpIn_0.7s_ease-out_both]">
         <div className="grid w-full gap-5 md:grid-cols-3 lg:gap-10">
           {/* Card 1: Custom Websites */}
-          <div className="group flex flex-col gap-4 rounded-xl border border-white/5 bg-[#111111] p-6 text-white transition duration-300 hover:-translate-y-1 hover:border-[#FF2828]/50 hover:shadow-[0_0_40px_-12px_#FF2828]">
-            <div className="flex items-center justify-center">
-              <div className="flex h-40 w-40 items-center justify-center">
-                <Image src="/icons/globe.svg" alt="" width={100} height={100} />
-              </div>
+          <div className="group flex flex-col gap-4 rounded-xl border border-white/5 bg-[#111111] p-6 text-white ">
+            <div className="relative aspect-video w-full overflow-hidden rounded-lg">
+              <Image
+                src="/images/The_Grand_Velora_Hotel_Image.webp"
+                alt="The Grand Velora Hotel website"
+                fill
+                sizes="(min-width: 768px) 33vw, 100vw"
+                className="object-cover"
+              />
             </div>
             <div className="flex justify-center">
-              <h3 className="text-lg font-bold">Custom Websites</h3>
+              <h3 className="text-lg font-bold">The Grand Velora Hotel</h3>
             </div>
+
             <p className="text-[#9a9894]">
-              Websites built around how your business actually works.
+              A hotel site where guests browse rooms and book a stay.
             </p>
-            <ul className="mt-auto space-y-2 border-t border-white/5 pt-4 text-sm">
-              <li className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FF2828]" />
-                Designed for your brand
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FF2828]" />
-                Fast and mobile-friendly
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FF2828]" />
-                Easy to update
-              </li>
-            </ul>
+            <div className="mt-auto flex items-center justify-between border-t border-white/5 pt-4 text-sm">
+              <span className="text-[#9a9894]">React.js · Tailwind</span>
+              <a href="https://the-grand-velora-hotel.pages.dev/" target="_blank" className="text-[#EDEAE4] hover:text-[#FF2828]">
+                View demo →
+              </a>
+            </div>
           </div>
 
           {/* Card 2: Point of Sale Systems */}
-          <div className="group flex flex-col gap-4 rounded-xl border border-white/5 bg-[#111111] p-6 text-white transition duration-300 hover:-translate-y-1 hover:border-[#FF2828]/50 hover:shadow-[0_0_40px_-12px_#FF2828]">
+          <div className="group flex flex-col gap-4 rounded-xl border border-white/5 bg-[#111111] p-6 text-white">
             <div className="flex items-center justify-center">
-              <div className="flex h-40 w-40 items-center justify-center">
-                <Image src="/icons/cash-register.svg" alt="" width={100} height={100} />
+              <div className="relative aspect-video w-full overflow-hidden rounded-lg">
+                <Image
+                  src="/images/YourCoffee_POS_Image.webp"
+                  alt="YourCoffee POS"
+                  fill
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                  className="object-cover"
+                />
               </div>
             </div>
             <div className="flex justify-center">
               <h3 className="text-lg font-bold">YourCoffee</h3>
             </div>
             <p className="text-[#9a9894]">
-              An online POS designed for small businesses.
+              A web-based POS system designed for small coffee shops or food vendors.
             </p>
-            <ul className="mt-auto space-y-2 border-t border-white/5 pt-4 text-sm">
-              <li className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FF2828]" />
-                Online orders
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FF2828]" />
-                Sales reports
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FF2828]" />
-                Quick setup
-              </li>
-            </ul>
+            <div className="mt-auto flex items-center justify-between border-t border-white/5 pt-4 text-sm">
+              <span className="text-[#9a9894]">Next.js · Laravel</span>
+              <a href="https://your-coffee-pos.vercel.app/" target="_blank" className="text-[#EDEAE4] hover:text-[#FF2828]">
+                View demo →
+              </a>
+            </div>
           </div>
 
           {/* Card 3: Digital Invitations */}
-          <div className="group flex flex-col gap-4 rounded-xl border border-white/5 bg-[#111111] p-6 text-white transition duration-300 hover:-translate-y-1 hover:border-[#FF2828]/50 hover:shadow-[0_0_40px_-12px_#FF2828]">
+          <div className="group flex flex-col gap-4 rounded-xl border border-white/5 bg-[#111111] p-6 text-white">
             <div className="flex items-center justify-center">
-              <div className="flex h-40 w-40 items-center justify-center">
-                <Image src="/icons/envelope-simple.svg" alt="" width={100} height={100} />
+              <div className="relative aspect-video w-full overflow-hidden rounded-lg">
+                <Image
+                  src="/images/Envelopes_Image.webp"
+                  alt="Digital invitation envelopes"
+                  fill
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                  className="object-cover"
+                />
               </div>
             </div>
             <div className="flex justify-center">
               <h3 className="text-lg font-bold">Digital Invitations</h3>
             </div>
             <p className="text-[#9a9894]">
-              Pre-built invitations for weddings and birthdays.
+              Pre-built wedding invitation.
             </p>
-            <ul className="mt-auto space-y-2 border-t border-white/5 pt-4 text-sm">
-              <li className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FF2828]" />
-                Shareable link
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FF2828]" />
-                RSVP tracking
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FF2828]" />
-                Your own photos and details
-              </li>
-            </ul>
+            <div className="mt-auto flex items-center justify-between border-t border-white/5 pt-4 text-sm">
+              <span className="text-[#9a9894]">React.js · Tailwind</span>
+              <a href="#" className="text-[#EDEAE4] hover:text-[#FF2828]">
+                View demo →
+              </a>
+            </div>
           </div>
         </div>
       </div>
