@@ -14,7 +14,7 @@ export default function WorksSection() {
           Works
         </h2>
         <p className="mx-auto mt-2 max-w-xl text-[#9a9894] md:text-lg">
-          Our products, ready to ship.
+          My products, ready to ship.
         </p>
       </div>
 

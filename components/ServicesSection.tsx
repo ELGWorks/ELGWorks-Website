@@ -14,7 +14,7 @@ export default function ServicesSection() {
           Services
         </h2>
         <p className="mx-auto mt-2 max-w-xl text-[#9a9894] md:text-lg">
-          What we build for businesses and special occasions.
+          What I build for businesses and special occasions.
         </p>
       </div>
 
@@ -125,7 +125,7 @@ export default function ServicesSection() {
           href="#contact"
           className="text-[#EDEAE4] underline-offset-4 hover:underline"
         >
-          Tell us about your project →
+          Tell me about your project →
         </a>
       </p>
     </section>

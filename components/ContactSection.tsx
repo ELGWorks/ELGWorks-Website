@@ -36,7 +36,7 @@ export default function ContactSection() {
           Contact
         </h2>
         <p className="mx-auto mt-2 max-w-xl text-[#9a9894] md:text-lg">
-          Tell us about your project. We'll get back to you within a day or two.
+          Tell me about your project. I'll get back to you within a day or two.
         </p>
       </div>
 
@@ -46,7 +46,12 @@ export default function ContactSection() {
           <div className="flex flex-col gap-6">
             <div>
               <h3 className="font-bold text-[#EDEAE4]">Email</h3>
-              <p className="text-[#9a9894]">hello@elgworks.com</p>
+              <a
+                href="mailto:elgworks.ph@gmail.com"
+                className="text-[#9a9894] transition-colors duration-300 hover:text-[#FF2828]"
+              >
+                elgworks.ph@gmail.com
+              </a>
             </div>
             <div>
               <h3 className="font-bold text-[#EDEAE4]">Facebook</h3>
@@ -56,7 +61,7 @@ export default function ContactSection() {
                 rel="noopener noreferrer"
                 className="text-[#9a9894] transition-colors duration-300 hover:text-[#FF2828]"
               >
-                Message us on Facebook →
+                Message me on Facebook →
               </a>
             </div>
           </div>
@@ -105,7 +110,7 @@ export default function ContactSection() {
             <button
               type="submit"
               disabled={status === "sending"}
-              className="inline-flex items-center gap-2 self-start rounded-full bg-[#EDEAE4] px-6 py-3 text-[#1E1E1E] transition-opacity hover:opacity-80 disabled:opacity-50"
+              className="inline-flex items-center gap-2 self-start rounded-full bg-[#EDEAE4] px-6 py-3 text-[#1E1E1E] transition-colors duration-300 hover:text-[#FF2828] cursor-pointer"
             >
               <PlaneIcon data-plane-dock className="h-6 w-6 text-[#FF2828]" />
               {status === "sending" ? "Sending..." : "Send message"}

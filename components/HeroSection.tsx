@@ -32,7 +32,7 @@ export default function HeroSection() {
 
           <a
             href="#contact"
-            className="inline-block rounded-full bg-[#EDEAE4] px-5 py-3 text-[15px] text-[#1E1E1E] md:text-[20px]"
+            className="inline-block rounded-full bg-[#EDEAE4] px-5 py-3 text-[15px] text-[#1E1E1E] md:text-[20px] hover:text-[#FF2828] transition-colors duration-300"
           >
             Start a project
           </a>
