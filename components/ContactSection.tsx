@@ -32,7 +32,7 @@ export default function ContactSection() {
       className="flex min-h-[calc(100svh-var(--nav-h))] flex-col bg-[#111111] px-5 py-16 lg:px-35 xl:px-70"
     >
       <div className="relative z-10 text-center animate-[jumpIn_0.7s_ease-out_both]">
-        <h2 className="text-[25px] font-bold leading-relaxed sm:text-[30px] md:text-[40px]">
+        <h2 className="text-[25px] font-bold leading-relaxed sm:text-[30px] md:text-[40px] text-white">
           Contact
         </h2>
         <p className="mx-auto mt-2 max-w-xl text-[#9a9894] md:text-lg">

@@ -10,7 +10,7 @@ export default function ServicesSection() {
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[0] h-40 bg-gradient-to-b from-transparent to-[#111111]" />
 
       <div className="relative z-10 text-center animate-[jumpIn_0.7s_ease-out_both]">
-        <h2 className="text-[25px] font-bold leading-relaxed sm:text-[30px] md:text-[40px]">
+        <h2 className="text-[25px] font-bold leading-relaxed sm:text-[30px] md:text-[40px] text-white">
           Services
         </h2>
         <p className="mx-auto mt-2 max-w-xl text-[#9a9894] md:text-lg">

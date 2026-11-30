@@ -10,7 +10,7 @@ export default function WorksSection() {
       <div className="pointer-events-none absolute inset-0 z-0 blur-[1px] bg-[linear-gradient(to_right,#474747_1px,transparent_1px),linear-gradient(to_bottom,#474747_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
 
       <div className="relative z-10 text-center animate-[jumpIn_0.7s_ease-out_both]">
-        <h2 className="text-[25px] font-bold leading-relaxed sm:text-[30px] md:text-[40px]">
+        <h2 className="text-[25px] font-bold leading-relaxed sm:text-[30px] md:text-[40px] text-white">
           Works
         </h2>
         <p className="mx-auto mt-2 max-w-xl text-[#9a9894] md:text-lg">
