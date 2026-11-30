@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useState } from "react";
 import MenuToggle from "./MenuToggle";
 
@@ -12,7 +11,7 @@ export function NavigationBar() {
     <nav className="fixed inset-x-0 top-0 z-20 flex h-[var(--nav-h)] items-center justify-between backdrop-blur-xl px-5 lg:px-35 xl:px-70 animate-[jumpIn_0.7s_ease-out_both]">
       {/* Left side, Logo link to home */}
       <div>
-        <Link href="/" className="flex items-center gap-1 py-2">
+        <a href="#home" className="flex items-center gap-1 py-2">
           <Image
             src="/images/logo/ELGWorks-Logo.png"
             alt="ELGWorks logo"
@@ -21,41 +20,41 @@ export function NavigationBar() {
             priority
           />
           <b className="text-white">ELGWorks</b>
-        </Link>
+        </a>
       </div>
 
       {/* Desktop navigation */}
       <div className="hidden gap-5 md:flex">
-        <Link
-          href="/"
+        <a
+          href="#home"
           className="text-white transition-colors duration-300 hover:text-[#FF2828]"
         >
           Home
-        </Link>
-        <Link
-          href="/#about"
+        </a>
+        <a
+          href="#about"
           className="text-white transition-colors duration-300 hover:text-[#FF2828]"
         >
           About
-        </Link>
-        <Link
-          href="/#services"
+        </a>
+        <a
+          href="#services"
           className="text-white transition-colors duration-300 hover:text-[#FF2828]"
         >
           Services
-        </Link>
-        <Link
-          href="/#works"
+        </a>
+        <a
+          href="#works"
           className="text-white transition-colors duration-300 hover:text-[#FF2828]"
         >
           Works
-        </Link>
-        <Link
-          href="/#contact"
+        </a>
+        <a
+          href="#contact"
           className="text-white transition-colors duration-300 hover:text-[#FF2828]"
         >
           Contact
-        </Link>
+        </a>
       </div>
 
       {/* Mobile menu toggle */}
@@ -70,41 +69,41 @@ export function NavigationBar() {
         }`}
       >
         <div className="flex flex-col px-5 py-3">
-          <Link
-            href="/"
+          <a
+            href="#home"
             onClick={() => setIsOpen(false)}
             className="border-b border-white/10 py-4 text-white hover:text-[#FF2828]"
           >
             Home
-          </Link>
-          <Link
-            href="/#about"
+          </a>
+          <a
+            href="#about"
             onClick={() => setIsOpen(false)}
             className="border-b border-white/10 py-4 text-white hover:text-[#FF2828]"
           >
             About
-          </Link>
-          <Link
-            href="/#services"
+          </a>
+          <a
+            href="#services"
             onClick={() => setIsOpen(false)}
             className="border-b border-white/10 py-4 text-white hover:text-[#FF2828]"
           >
             Services
-          </Link>
-          <Link
-            href="/#works"
+          </a>
+          <a
+            href="#works"
             onClick={() => setIsOpen(false)}
             className="border-b border-white/10 py-4 text-white hover:text-[#FF2828]"
           >
             Works
-          </Link>
-          <Link
-            href="/#contact"
+          </a>
+          <a
+            href="#contact"
             onClick={() => setIsOpen(false)}
             className="border-b border-white/10 py-4 text-white hover:text-[#FF2828]"
           >
             Contact
-          </Link>
+          </a>
         </div>
       </div>
     </nav>

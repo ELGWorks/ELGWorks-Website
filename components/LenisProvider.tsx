@@ -10,12 +10,13 @@ export default function LenisProvider({
 }) {
   return (
     <ReactLenis
-      root
-      options={{
-        lerp: 0.05,
-        wheelMultiplier: 1,
-      }}
-    >
+  root
+  options={{
+    lerp: 0.05,
+    wheelMultiplier: 1,
+    anchors: { offset: -72 }, // nav height, so sections don't hide under the nav
+  }}
+>
       {children}
     </ReactLenis>
   );

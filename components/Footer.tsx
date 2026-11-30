@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 export function Footer() {
   return (
     <footer className="flex w-full flex-col bg-[#111111] px-2 py-1 animate-[jumpIn_0.7s_ease-out_both]">
@@ -29,21 +27,21 @@ export function Footer() {
 
       {/* Page links */}
       <div className="flex flex-col gap-3 pl-1 md:flex-row md:justify-center">
-        <Link href="/" className="self-start text-white transition-colors duration-300 hover:text-[#FF2828]">
+        <a href="#home" className="self-start text-white transition-colors duration-300 hover:text-[#FF2828]">
           Home
-        </Link>
-        <Link href="#about" className="self-start text-white transition-colors duration-300 hover:text-[#FF2828]">
+        </a>
+        <a href="#about" className="self-start text-white transition-colors duration-300 hover:text-[#FF2828]">
           About
-        </Link>
-        <Link href="#services" className="self-start text-white transition-colors duration-300 hover:text-[#FF2828]">
+        </a>
+        <a href="#services" className="self-start text-white transition-colors duration-300 hover:text-[#FF2828]">
           Services
-        </Link>
-        <Link href="#works" className="self-start text-white transition-colors duration-300 hover:text-[#FF2828]">
+        </a>
+        <a href="#works" className="self-start text-white transition-colors duration-300 hover:text-[#FF2828]">
           Works
-        </Link>
-        <Link href="#contact" className="self-start text-white transition-colors duration-300 hover:text-[#FF2828]">
+        </a>
+        <a href="#contact" className="self-start text-white transition-colors duration-300 hover:text-[#FF2828]">
           Contact
-        </Link>
+        </a>
       </div>
 
       {/* Copyright */}
