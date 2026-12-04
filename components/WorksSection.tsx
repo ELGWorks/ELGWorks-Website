@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function WorksSection() {
   return (
@@ -40,7 +41,11 @@ export default function WorksSection() {
             </p>
             <div className="mt-auto flex items-center justify-between border-t border-white/5 pt-4 text-sm">
               <span className="text-[#9a9894]">React.js · Tailwind</span>
-              <a href="https://the-grand-velora-hotel.pages.dev/" target="_blank" className="text-[#EDEAE4] hover:text-[#FF2828]">
+              <a
+                href="https://the-grand-velora-hotel.pages.dev/"
+                target="_blank"
+                className="text-[#EDEAE4] hover:text-[#FF2828]"
+              >
                 View demo →
               </a>
             </div>
@@ -63,11 +68,16 @@ export default function WorksSection() {
               <h3 className="text-lg font-bold">YourCoffee</h3>
             </div>
             <p className="text-[#9a9894]">
-              A web-based POS system designed for small coffee shops or food vendors.
+              A web-based POS system designed for small coffee shops or food
+              vendors.
             </p>
             <div className="mt-auto flex items-center justify-between border-t border-white/5 pt-4 text-sm">
               <span className="text-[#9a9894]">Next.js · Laravel</span>
-              <a href="https://your-coffee-pos.vercel.app/" target="_blank" className="text-[#EDEAE4] hover:text-[#FF2828]">
+              <a
+                href="https://your-coffee-pos.vercel.app/"
+                target="_blank"
+                className="text-[#EDEAE4] hover:text-[#FF2828]"
+              >
                 View demo →
               </a>
             </div>
@@ -89,14 +99,12 @@ export default function WorksSection() {
             <div className="flex justify-center">
               <h3 className="text-lg font-bold">Digital Invitations</h3>
             </div>
-            <p className="text-[#9a9894]">
-              Pre-built wedding invitation.
-            </p>
+            <p className="text-[#9a9894]">Pre-built wedding invitation.</p>
             <div className="mt-auto flex items-center justify-between border-t border-white/5 pt-4 text-sm">
               <span className="text-[#9a9894]">React.js · Tailwind</span>
-              <a href="#" className="text-[#EDEAE4] hover:text-[#FF2828]">
-                View demo →
-              </a>
+              <a href="/invites" className="text-[#EDEAE4] hover:text-[#FF2828]">
+  View demo →
+</a>
             </div>
           </div>
         </div>
