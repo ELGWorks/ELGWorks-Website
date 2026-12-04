@@ -31,6 +31,12 @@ export function Shell({ couple, children }: { couple: Couple; children: ReactNod
     };
   }, [state]);
 
+  // Try to start the music as soon as the page loads. Browsers usually refuse until the guest taps
+  // (then the envelope tap below starts it), but some allow it, e.g. in-app browsers.
+  useEffect(() => {
+    audioRef.current?.play().then(() => setPlaying(true)).catch(() => {});
+  }, []);
+
   const play = () => audioRef.current?.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
   const toggle = () => {
     const a = audioRef.current;
@@ -80,7 +86,7 @@ export function Shell({ couple, children }: { couple: Couple; children: ReactNod
             </span>
           </button>
           <p className="font-[family-name:var(--font-caps)] text-xs uppercase tracking-[0.3em] text-[var(--gold)]">
-            Tap the envelope to open
+            Tap the envelope to open · sound on
           </p>
         </div>
       )}

@@ -16,7 +16,7 @@ const couple: Couple = {
 
   photos: demoPhotos,
 
-  music: { src: "/music/sample.mp3", title: "Our Wedding Song", artist: "Sample Artist" },
+  music: { src: "/music/canon-in-d.mp3", title: "Canon in D", artist: "Johann Pachelbel" },
 
   ceremony: {
     name: "San Agustin Church",
