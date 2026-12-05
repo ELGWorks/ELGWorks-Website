@@ -102,9 +102,12 @@ export default function WorksSection() {
             <p className="text-[#9a9894]">Pre-built wedding invitation.</p>
             <div className="mt-auto flex items-center justify-between border-t border-white/5 pt-4 text-sm">
               <span className="text-[#9a9894]">React.js · Tailwind</span>
-              <a href="/invites" className="text-[#EDEAE4] hover:text-[#FF2828]">
-  View demo →
-</a>
+              <a
+                href="/invites"
+                className="text-[#EDEAE4] hover:text-[#FF2828]"
+              >
+                View demo →
+              </a>
             </div>
           </div>
         </div>
