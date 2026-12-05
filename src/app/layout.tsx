@@ -13,6 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://elgworks.vercel.app"),
   title: "ELGWorks | Software Development Studio",
   description:
     "Founded in 2025, ELGWorks is an independent software development studio dedicated to designing and building secure, efficient software solutions.",
