@@ -1,6 +1,17 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import PaperPlaneScene from "./PaperPlaneScene";
 
 export default function HeroSection() {
+  const [isVisible, setIsVisible] = useState(true);
+
+  useEffect(() => {
+    const handleScroll = () => setIsVisible(window.scrollY < 600);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
   return (
     <section
       id="home"
@@ -17,10 +28,14 @@ export default function HeroSection() {
 
       {/* Fade into the next section */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-40 bg-gradient-to-b from-transparent to-[#111111]" />
-      
+
       {/* Hero content */}
       <div className="z-10 pt-70 lg:pt-0 lg:w-[500px] xl:w-[600px] animate-[jumpIn_0.7s_ease-out_both]">
-        <div>
+        <div
+          className={`transition-[opacity,transform] duration-700 ease-in-out ${
+            isVisible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+          }`}
+        >
           <h1 className="text-[25px] sm:text-[30px] md:text-[40px] font-bold leading-relaxed mb-3 ">
             Bright ideas can be as simple as a{" "}
             <span className="text-[#FF2828]">paper plane</span>.

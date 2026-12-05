@@ -3,6 +3,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { NavigationBar } from "../../../../components/NavigationBar";
 import { Footer } from "../../../../components/Footer";
+import Reveal from "../../../../components/Reveal";
 
 export const metadata: Metadata = {
   title: "Digital Invitation Designs | ELGWorks",
@@ -47,15 +48,12 @@ function Row({
   children: ReactNode;
 }) {
   return (
-    <section
-      style={{ animationDelay: `${delay}s` }}
-      className="mb-14 animate-[jumpIn_0.7s_ease-out_both] last:mb-0"
-    >
+    <Reveal className="mb-14 last:mb-0" delay={delay * 0.3}>
       <h2 className="mb-5 text-center text-lg font-bold uppercase tracking-[0.25em] text-white sm:text-xl">
         {color}
       </h2>
       <div className="grid grid-cols-3 gap-3 sm:gap-8">{children}</div>
-    </section>
+    </Reveal>
   );
 }
 

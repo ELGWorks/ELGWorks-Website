@@ -2,6 +2,7 @@
 
 import { PlaneIcon } from "../components/PlaneIcon";
 import { useState, type FormEvent } from "react";
+import Reveal from "./Reveal";
 
 export default function ContactSection() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
@@ -31,19 +32,19 @@ export default function ContactSection() {
       id="contact"
       className="flex min-h-[calc(100svh-var(--nav-h))] flex-col bg-[#111111] px-5 py-16 lg:px-35 xl:px-70"
     >
-      <div className="relative z-10 text-center animate-[jumpIn_0.7s_ease-out_both]">
+      <Reveal className="relative z-10 text-center">
         <h2 className="text-[25px] font-bold leading-relaxed sm:text-[30px] md:text-[40px] text-white">
           Contact
         </h2>
         <p className="mx-auto mt-2 max-w-xl text-[#9a9894] md:text-lg">
           Tell me about your project. I'll get back to you within a day or two.
         </p>
-      </div>
+      </Reveal>
 
-      <div className="relative z-10 flex flex-1 items-center py-12 animate-[jumpIn_0.7s_ease-out_both]">
+      <div className="relative z-10 flex flex-1 items-center py-12">
         <div className="grid w-full gap-12 md:grid-cols-2 md:gap-20">
           {/* Left: contact details */}
-          <div className="flex flex-col gap-6">
+          <Reveal className="flex flex-col gap-6" delay={0.1}>
             <div>
               <h3 className="font-bold text-[#EDEAE4]">Email</h3>
               <a
@@ -64,7 +65,7 @@ export default function ContactSection() {
                 Message me on Facebook →
               </a>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right: form */}
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
