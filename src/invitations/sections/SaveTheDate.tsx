@@ -4,8 +4,11 @@ import { Photo } from "../ui/parts";
 
 export function SaveTheDate({ couple: c }: { couple: Couple }) {
   return (
-    <section className="relative overflow-hidden rounded-[var(--radius)] text-[var(--on-backdrop)] shadow-[0_20px_60px_-25px_rgba(0,0,0,0.6)]">
-      <Photo src={c.photos.saveTheDate} alt="" slot="save-the-date photo" className="absolute inset-0" />
+    <section className="relative overflow-hidden rounded-[var(--radius)] bg-[var(--backdrop)] text-[var(--on-backdrop)] shadow-[0_20px_60px_-25px_rgba(0,0,0,0.6)]">
+      {/* The wrapper holds the size; Photo itself is `relative`, so it can't also be absolutely positioned. */}
+      <div className="absolute inset-0">
+        <Photo src={c.photos.saveTheDate} alt="" slot="save-the-date photo" className="h-full w-full" />
+      </div>
       <div className="absolute inset-0 bg-gradient-to-b from-[var(--backdrop)]/30 via-[var(--backdrop)]/60 to-[var(--backdrop)]/90" />
 
       <div className="relative flex min-h-[520px] flex-col items-center justify-end px-7 pb-14 text-center">

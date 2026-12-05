@@ -8,3 +8,13 @@ export const demoPhotos = {
   rsvp: "/couples/demo/rsvp.webp", // wide 3:2
   saveTheDate: "/couples/demo/save-the-date.webp", // portrait, behind a dark overlay
 };
+
+/** Six gallery photos shared by every demo. Landscape 3:2 works best. */
+export const demoGallery = [
+  "/couples/demo/gallery-1.webp",
+  "/couples/demo/gallery-2.webp",
+  "/couples/demo/gallery-3.webp",
+  "/couples/demo/gallery-4.webp",
+  "/couples/demo/gallery-5.webp",
+  "/couples/demo/gallery-6.webp",
+];

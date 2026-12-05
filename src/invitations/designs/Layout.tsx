@@ -7,6 +7,8 @@ import { MusicPlayer } from "../sections/MusicPlayer";
 import { Countdown } from "../sections/Countdown";
 import { Location } from "../sections/Location";
 import { Details } from "../sections/Details";
+import { Gallery } from "../sections/Gallery";
+import { Gifts } from "../sections/Gifts";
 import { Entourage } from "../sections/Entourage";
 import { Rsvp } from "../sections/Rsvp";
 import { SaveTheDate } from "../sections/SaveTheDate";
@@ -94,8 +96,10 @@ export function Layout({
           <MusicPlayer />
           <Countdown couple={couple} />
           <Location couple={couple} />
+          <Gallery couple={couple} />
           <Details couple={couple} />
           <Entourage couple={couple} />
+          <Gifts couple={couple} />
           <Rsvp couple={couple} />
           <SaveTheDate couple={couple} />
         </main>

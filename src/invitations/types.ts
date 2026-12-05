@@ -24,6 +24,9 @@ export interface Couple {
     saveTheDate?: string;
   };
 
+  /** Gallery photos (paths in /public), shown two per row. Six looks best. */
+  gallery?: string[];
+
   music?: { src: string; title: string; artist?: string };
 
   ceremony: Venue;
@@ -32,6 +35,8 @@ export interface Couple {
   dressCode: { sponsors: string; guests: string };
   palette: { name: string; hex: string }[];
   giftNote: string;
+  /** GCash accounts shown with a QR code. `qr` is the couple's real QR image; leave it out to show a sample code. */
+  gifts?: { name: string; number: string; qr?: string }[];
   hashtag?: string;
 
   entourage: {

@@ -195,22 +195,42 @@ function Seal() {
   );
 }
 
-/** Closed-envelope scene: the card peeks out of the top, a wax seal sits on the flap. */
+/**
+ * Closed-envelope scene: the card peeks out of the top, a wax seal sits on the flap.
+ * The env-* classes are animated by Shell.tsx when the guest taps the envelope.
+ */
 function Envelope() {
   return (
-    <svg viewBox="0 0 320 240" aria-hidden="true">
-      <ellipse cx="160" cy="232" rx="130" ry="6" fill="#000" fillOpacity=".18" />
-      <rect x="40" y="4" width="240" height="170" rx="8" fill="var(--paper)" stroke={G} strokeWidth="1.2" />
-      <rect x="52" y="16" width="216" height="146" rx="5" fill="none" stroke={G} strokeOpacity=".5" strokeWidth=".8" strokeDasharray="3 3" />
-      <rect x="10" y="62" width="300" height="168" rx="10" fill={A} />
-      <path d="M10 62L160 156L10 230Z" fill="var(--on-accent)" fillOpacity=".08" />
-      <path d="M310 62L160 156L310 230Z" fill="var(--on-accent)" fillOpacity=".08" />
-      <path d="M10 230L160 128L310 230Z" fill="var(--on-accent)" fillOpacity=".16" />
-      <path d="M10 62L160 158L310 62" fill="none" stroke="var(--on-accent)" strokeOpacity=".35" strokeWidth="1.2" />
-      <svg x="128" y="124" width="64" height="64" viewBox="0 0 64 64">
-        <ellipse cx="32" cy="36" rx="29" ry="29" fill="#000" fillOpacity=".2" />
-        <SealShapes />
-      </svg>
+    <svg viewBox="0 0 320 240" overflow="visible" aria-hidden="true">
+      <g className="env-out">
+        <ellipse cx="160" cy="232" rx="130" ry="6" fill="#000" fillOpacity=".18" />
+        {/* the flap, seen from inside once it has flipped open (hidden until then) */}
+        <g className="env-back">
+          <path d="M10 62L310 62L160 -34Z" fill={A} />
+          <path d="M10 62L310 62L160 -34Z" fill="#000" fillOpacity=".25" />
+        </g>
+      </g>
+      <g className="env-card">
+        <rect x="40" y="4" width="240" height="170" rx="8" fill="var(--paper)" stroke={G} strokeWidth="1.2" />
+        <rect x="52" y="16" width="216" height="146" rx="5" fill="none" stroke={G} strokeOpacity=".5" strokeWidth=".8" strokeDasharray="3 3" />
+      </g>
+      <g className="env-out">
+        <rect x="10" y="62" width="300" height="168" rx="10" fill={A} />
+        <g className="env-flap">
+          <path d="M20 62L300 62L160 158Z" fill={A} />
+          <path d="M20 62L300 62L160 158Z" fill="#000" fillOpacity=".1" />
+        </g>
+        <path d="M10 62L160 156L10 230Z" fill="var(--on-accent)" fillOpacity=".08" />
+        <path d="M310 62L160 156L310 230Z" fill="var(--on-accent)" fillOpacity=".08" />
+        <path d="M10 230L160 128L310 230Z" fill="var(--on-accent)" fillOpacity=".16" />
+        <path className="env-vline" d="M10 62L160 158L310 62" fill="none" stroke="var(--on-accent)" strokeOpacity=".35" strokeWidth="1.2" />
+        <g className="env-seal">
+          <svg x="128" y="124" width="64" height="64" viewBox="0 0 64 64">
+            <ellipse cx="32" cy="36" rx="29" ry="29" fill="#000" fillOpacity=".2" />
+            <SealShapes />
+          </svg>
+        </g>
+      </g>
     </svg>
   );
 }
@@ -286,7 +306,7 @@ function Backdrop() {
               <Bloom x={52} y={56} s={.8} />
               <Leaf x={176} y={170} r={150} s={1.1} />
               <Leaf x={182} y={178} r={220} s={1} />
-              <Bloom x={186} y={170} s={.8} />
+              <Rose x={186} y={170} s={.8} />
             </g>
             <g opacity=".13">
               <Blossom x={170} y={46} s={.55} />

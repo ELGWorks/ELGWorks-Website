@@ -1,5 +1,5 @@
 import type { Couple } from "../types";
-import { demoPhotos } from "./demo-photos";
+import { demoGallery, demoPhotos } from "./demo-photos";
 
 /** Demo for red_soft. Copy this file for each new order and fill it in from the couple's Google Form. */
 const couple: Couple = {
@@ -15,6 +15,7 @@ const couple: Couple = {
   intro: "joyfully invite you to share in the beginning of our forever.",
 
   photos: demoPhotos,
+  gallery: demoGallery,
 
   music: { src: "/music/canon-in-d.mp3", title: "Canon in D", artist: "Johann Pachelbel" },
 
@@ -41,6 +42,10 @@ const couple: Couple = {
   ],
   giftNote:
     "Your presence is the greatest gift. If you wish to give, a monetary gift would be warmly appreciated as we start our new home.",
+  gifts: [
+    { name: "Juan Dela Cruz", number: "0917 000 0001" },
+    { name: "Maria Santos", number: "0917 000 0002" },
+  ],
   hashtag: "#JuanForMaria",
 
   entourage: {

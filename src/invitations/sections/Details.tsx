@@ -1,5 +1,5 @@
 import type { Couple } from "../types";
-import { Caps, Divider, Heading, Panel } from "../ui/parts";
+import { Caps, Heading, Panel } from "../ui/parts";
 
 export function Details({ couple: c }: { couple: Couple }) {
   return (
@@ -26,15 +26,6 @@ export function Details({ couple: c }: { couple: Couple }) {
           </li>
         ))}
       </ul>
-
-      <div className="my-8">
-        <Divider />
-      </div>
-
-      <Caps className="font-semibold text-[var(--accent)]">Gift Guide</Caps>
-      <p className="mx-auto mt-3 max-w-[32ch] font-[family-name:var(--font-serif)] text-lg italic leading-snug">
-        {c.giftNote}
-      </p>
 
       {c.hashtag && (
         <p className="mt-8 font-[family-name:var(--font-script)] text-3xl text-[var(--accent)]">{c.hashtag}</p>
